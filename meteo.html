@@ -7,6 +7,8 @@
     <title>Weather</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="./js/meteoAPI.js" type="module" defer></script>
+    <script type="module" src="./js/meteo.js" defer></script>
     <link href="./styles.css" rel="stylesheet">
 </head>
 
@@ -27,15 +29,15 @@
         <main class="flex-1 min-w-0 ml-56">
 
             <div class="mb-4">
-                <input type="text" placeholder="Search for cities" class="bg-[#2eb872] text-[#071D16] placeholder-[#D6F7E8] w-full rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                <input id="inputVille" type="text" placeholder="Search for cities" class="bg-[#2eb872] text-[#071D16] placeholder-[#D6F7E8] w-full rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500 text-sm">
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-4">
                 <section class="flex flex-col gap-3">
                     <div class="flex justify-between items-center px-5 py-4">
                         <div>
-                            <h1 class="text-[#071D16] text-2xl font-bold">City</h1>
-                            <h2 class="text-[#071D16] text-5xl font-bold mt-10"> 31° </h2>
+                            <h1 id="ville" class="text-[#071D16] text-2xl font-bold">City</h1>
+                            <h2 id="degreCel" class="text-[#071D16] text-5xl font-bold mt-10"> </h2>
                         </div>
                         <div class="text-8xl">
                             <svg></svg>
