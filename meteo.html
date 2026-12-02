@@ -1,25 +1,207 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather</title>
     <script src="https://cdn.tailwindcss.com"></script>
-<link rel="stylesheet" href="./styles.css">
-    <title>Meteo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="./styles.css" rel="stylesheet">
 </head>
-<body>
-    <aside class="aside fixed bg-[#D6F7E8] w-[200px] h-full flex flex-col gap-[10px] shadow  ">
+
+<body class="h-full">
+    
+            <aside class="aside fixed bg-[#D6F7E8] w-[200px] h-full flex flex-col gap-[10px] shadow  ">
         <div class="">
             <img id="logoImg" class="logo-img m-6" src="./assets/Logo.png"  width="150px" height="100px">
         </div>
         <div>
             <nav class="nav-menu flex flex-col gap-4 ">
-                <a href="./index.html"  class="hover:rounded-tr-[40px] hover:rounded-br-[40px] text-[#D6F7E8] text-xl p-[10px] ml-[20px] align-center justify-center hover:bg-[#D9E1D9]/50 hover:rounded w-[90%] ">Dashboard</a>
-                <a href="./meteo.html" id="active" class="hover:rounded-tr-[40px] hover:rounded-br-[40px] text-[#D6F7E8] text-xl p-[10px] ml-[20px] align-center justify-center hover:bg-[#D9E1D9]/50 hover:rounded w-[90%] ">Meteo</a>
+                <a href="./index.html" id="active" class="hover:rounded-tr-[40px] hover:rounded-br-[40px] text-[#D6F7E8] text-xl p-[10px] ml-[20px] align-center justify-center hover:bg-[#D9E1D9]/50 hover:rounded w-[90%] ">Dashboard</a>
+                <a href="./meteo.html" class="hover:rounded-tr-[40px] hover:rounded-br-[40px] text-[#D6F7E8] text-xl p-[10px] ml-[20px] align-center justify-center hover:bg-[#D9E1D9]/50 hover:rounded w-[90%] ">Meteo</a>
                 <a href="./stock.html" class="hover:rounded-tr-[40px] hover:rounded-br-[40px] text-[#D6F7E8] text-xl p-[10px] ml-[20px] align-center justify-center hover:bg-[#D9E1D9]/50 hover:rounded w-[90%] ">Inventaire</a>
             </nav>
         </div>
     </aside>
-    <main>
+        <main class="flex-1 min-w-0 ml-56">
+
+            <div class="mb-4">
+                <input type="text" placeholder="Search for cities" class="bg-[#2eb872] text-[#071D16] placeholder-[#D6F7E8] w-full rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-4">
+                <section class="flex flex-col gap-3">
+                    <div class="flex justify-between items-center px-5 py-4">
+                        <div>
+                            <h1 class="text-[#071D16] text-2xl font-bold">City</h1>
+                            <h2 class="text-[#071D16] text-5xl font-bold mt-10"> 31° </h2>
+                        </div>
+                        <div class="text-8xl">
+                            <svg></svg>
+                        </div>
+                    </div>
+                    <div class="bg-[#2eb872] rounded-2xl p-5">
+                        <h3 class="text-[#071D16] text-xs font-semibold mb-5"> TODAY'S FORECAST </h3>
+                        <div class="grid grid-cols-3 sm:grid-cols-6 divide-x divide-[#071D16]">
+                            <div class="flex flex-col items-center gap-3 px-2">
+                                <span class="text-[#D6F7E8] text-xs">6:00 AM</span>
+                                <span class="text-2xl">
+                                    <svg></svg>
+                                </span>
+                                <span class="text-[#D6F7E8] font-bold">25°</span>
+                            </div>
+                            <div class="flex flex-col items-center gap-3 px-2">
+                                <span class="text-[#D6F7E8] text-xs">9:00 AM</span>
+                                <span class="text-2xl">
+                                    <svg></svg>
+                                </span>
+                                <span class="text-[#D6F7E8] font-bold">28°</span>
+                            </div>
+                            <div class="flex flex-col items-center gap-3 px-2">
+                                <span class="text-[#D6F7E8] text-xs">12:00 PM</span>
+                                <span class="text-2xl">
+                                    <svg></svg>
+                                </span>
+                                <span class="text-[#D6F7E8] font-bold">33°</span>
+                            </div>
+                            <div class="flex flex-col items-center gap-3 px-2">
+                                <span class="text-[#D6F7E8] text-xs">3:00 PM</span>
+                                <span class="text-2xl">
+                                    <svg></svg>
+                                </span>
+                                <span class="text-[#D6F7E8] font-bold">34°</span>
+                            </div>
+
+                            <div class="flex flex-col items-center gap-3 px-2">
+                                <span class="text-[#D6F7E8] text-xs">6:00 PM</span>
+                                <span class="text-2xl">
+                                    <svg></svg>
+                                </span>
+                                <span class="text-[#D6F7E8] font-bold">32°</span>
+                            </div>
+
+                            <div class="flex flex-col items-center gap-3 px-2">
+                                <span class="text-[#D6F7E8] text-xs">9:00 PM</span>
+                                <span class="text-[#D6F7E8] text-xs">
+                                    <svg></svg>
+                                </span>
+                                <span class="text-[#D6F7E8] font-bold">30°</span>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="bg-[#2eb872] rounded-2xl p-5">
+
+                        <div class="flex justify-between items-center mb-5">
+                            <h3 class="text-[#071D16] text-xs font-semibold">
+                                AIR CONDITIONS
+                            </h3>
+
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-6">
+
+                            <div class="flex gap-3">
+                                <span class=" text-xl"></span>
+                                <div>
+                                    <p class="text-[#071D16] text-sm">Real Feel</p>
+                                    <p class="text-[#D6F7E8] text-2xl font-bold">30°</p>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-3">
+                                <span class=" text-xl"></span>
+                                <div>
+                                    <p class="text-[#071D16] text-sm">Wind</p>
+                                    <p class="text-[#D6F7E8] text-2xl font-bold">0.2 km/h</p>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-3">
+                                <span class="text-xl"></span>
+                                <div>
+                                    <p class="text-[#071D16]0 text-sm">Chance of rain</p>
+                                    <p class="text-[#D6F7E8] text-2xl font-bold">0%</p>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-3">
+                                <span class=" text-xl"></span>
+                                <div>
+                                    <p class="text-[#071D16] text-sm">UV Index</p>
+                                    <p class="text-[#D6F7E8] text-2xl font-bold">3</p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </section>
+                <aside class="bg-[#2eb872] rounded-2xl p-5">
+
+                    <h3 class="text-[#071D16] text-xs font-semibold mb-4">
+                        7-DAY FORECAST
+                    </h3>
+
+                    <div class="flex flex-col">
+
+                        <div class="flex items-center justify-between py-5 border-b border-gray-700">
+                            <span class="text-[#071D16] text-xs">Today</span>
+                            <span class="text-2xl"></span>
+                            <span class="text-[#071D16] text-xs font-semibold">Sunny</span>
+                            <span class="text-[#D6F7E8] text-xs">36/22</span>
+                        </div>
+
+                        <div class="flex items-center justify-between py-5 border-b border-gray-700">
+                            <span class="text-[#071D16] text-xs">Tue</span>
+                            <span class="text-2xl"></span>
+                            <span class="text-[#071D16] text-xs font-semibold">Sunny</span>
+                            <span class="text-[#D6F7E8] text-xs">37/21</span>
+                        </div>
+
+                        <div class="flex items-center justify-between py-5 border-b border-gray-700">
+                            <span class="text-[#071D16] text-xs">Wed</span>
+                            <span class="text-2xl"></span>
+                            <span class="text-[#071D16] text-xs font-semibold">Sunny</span>
+                            <span class="text-[#D6F7E8] text-xs">37/21</span>
+                        </div>
+
+                        <div class="flex items-center justify-between py-5 border-b border-gray-700">
+                            <span class="text-[#071D16] text-xs">Thu</span>
+                            <span class="text-2xl"></span>
+                            <span class="text-[#071D16] text-xs font-semibold">Cloudy</span>
+                            <span class="text-[#D6F7E8] text-xs">37/21</span>
+                        </div>
+
+                        <div class="flex items-center justify-between py-5 border-b border-gray-700">
+                            <span class="text-[#071D16] text-xs">Fri</span>
+                            <span class="text-2xl"></span>
+                            <span class="text-[#071D16] text-xs font-semibold">Cloudy</span>
+                            <span class="text-[#D6F7E8] text-xs">37/21</span>
+                        </div>
+
+                        <div class="flex items-center justify-between py-5 border-b border-gray-700">
+                            <span class="text-[#071D16] text-xs">Sat</span>
+                            <span class="text-2xl"></span>
+                            <span class="text-[#071D16] text-xs font-semibold">Rainy</span>
+                            <span class="text-[#D6F7E8] text-xs">37/21</span>
+                        </div>
+
+                        <div class="flex items-center justify-between py-5">
+                            <span class="text-[#071D16] text-xs">Sun</span>
+                            <span class="text-2xl"></span>
+                            <span class="text-[#071D16] text-xs font-semibold">Storm</span>
+                            <span class="text-[#D6F7E8] text-xs">37/21</span>
+                        </div>
+
+                    </div>
+                </aside>
+
+            </div>
+        </main>
+
+    </div>
+
 </body>
 </html>
