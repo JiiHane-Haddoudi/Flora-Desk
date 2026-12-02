@@ -1,11 +1,10 @@
 import { MeteoData } from "./meteoAPI.js";
 import { getIconWeather } from "./icons.js";
-
+const loading = document.querySelector('#loading')
 const btnSVille = document.querySelector('#btn-search-ville')
 const inputVille = document.querySelector('#inputVille')
 async function afficherMeteo(city){
 const {dataWeather, dataVille} = await MeteoData(city)
-
 
 const villeContainer = document.querySelector('#ville')
 const degreCel = document.querySelector('#degreCel')
@@ -16,8 +15,8 @@ const regionContainer = document.querySelector('#region')
 let ville = dataVille.results[0].name
 let region = dataVille.results[0].admin1
 let Degree = dataWeather.current.temperature_2m
-let daysMax = dataWeather.daily.apparent_temperature_max
-let daysMin = dataWeather.daily.apparent_temperature_min
+let daysMax = dataWeather.daily.temperature_2m_max
+let daysMin = dataWeather.daily.temperature_2m_min
 let todayTemperature = dataWeather.hourly.temperature_2m
 
 let apparentTemperature = dataWeather.current.apparent_temperature
@@ -86,19 +85,33 @@ const iconD6 = document.querySelector('#iconD6').innerHTML = `${getIconWeather(c
 const iconD7 = document.querySelector('#iconD7').innerHTML = `${getIconWeather(codeD7)}`
 
 const realFeel = document.querySelector('#realFeel').textContent = `${apparentTemperature} °C`
-const wind = document.querySelector('#wind').textContent = `${windSpeed} °`
+const wind = document.querySelector('#wind').textContent = `${windSpeed} km/h`
 const chanceRain = document.querySelector('#chanceRain').textContent = `${chanceOfRain} %`
-const windDirection = document.querySelector('#windDirection').textContent = `${windDirectionD} km/h`
+const windDirection = document.querySelector('#windDirection').textContent = `${windDirectionD}° `
 
-
+console.log(dataWeather)
 }
 afficherMeteo('safi')
 
-function weather(){
-    const searchVille = inputVille.value
+async function weather(){
+    const searchVille = inputVille.value.trim()
     if(searchVille !== ''){
-        afficherMeteo(searchVille)
+        loading.classList.remove('hidden')
+        btnSVille.disabled = true
+        try{
+            await afficherMeteo(searchVille)
+            loading.classList.add('hidden')
+
+        }
+        catch(error){
+            console.error(error)
+            loading.textContent = 'Ville introuvable'
+        }
+
+        btnSVille.disabled = false
+
     }
+    inputVille.value = ''
 }
 
 btnSVille.addEventListener('click', weather)
