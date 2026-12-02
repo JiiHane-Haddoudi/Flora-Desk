@@ -2,7 +2,7 @@ import { MeteoData } from "./meteoAPI.js";
 import { getIconWeather } from "./icons.js";
 
 const btnSVille = document.querySelector('#btn-search-ville')
-
+const inputVille = document.querySelector('#inputVille')
 async function afficherMeteo(city){
 const {dataWeather, dataVille} = await MeteoData(city)
 
@@ -27,8 +27,6 @@ let weatherCode = dataWeather.hourly.weather_code
 let weatherCodeD = dataWeather.daily.weather_code
 
 let chanceOfRain = dataWeather.current.precipitation
-console.log(dataWeather)
-console.log(region)
 degreCel.textContent = `${Degree} °C`
 
 villeContainer.textContent = `${ville} `
@@ -72,7 +70,6 @@ const codeD5 = weatherCodeD[4]
 const codeD6 = weatherCodeD[5]
 const codeD7 = weatherCodeD[6]
 
-console.log(codeh5)
 const icon1 = document.querySelector('#icon1').innerHTML = `${getIconWeather(codeh1)}`
 const icon2 = document.querySelector('#icon2').innerHTML = `${getIconWeather(codeh2)}`
 const icon3 = document.querySelector('#icon3').innerHTML = `${getIconWeather(codeh3)}`
@@ -97,10 +94,18 @@ const windDirection = document.querySelector('#windDirection').textContent = `${
 }
 afficherMeteo('safi')
 
-btnSVille.addEventListener('click', function(e){
-    const searchVille = document.querySelector('#inputVille').value
-     afficherMeteo(searchVille)
+function weather(){
+    const searchVille = inputVille.value
+    if(searchVille !== ''){
+        afficherMeteo(searchVille)
+    }
+}
 
-
-
+btnSVille.addEventListener('click', weather)
+inputVille.addEventListener('keydown',(e)=>{
+    if(e.key === 'Enter'){
+        e.preventDefault()
+        weather()
+    }
 })
+
