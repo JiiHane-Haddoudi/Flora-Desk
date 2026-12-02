@@ -1,5 +1,6 @@
 import { MeteoData } from "./meteoAPI.js";
-let villeDefaut = 'safi'
+import { getIconWeather } from "./icons.js";
+let villeDefaut = 'london'
 const {dataWeather, dataVille} = await MeteoData(villeDefaut)
 
 
@@ -8,6 +9,7 @@ const villeContainer = document.querySelector('#ville')
 const degreCel = document.querySelector('#degreCel')
 const daysContainer = document.querySelector('#days')
 const regionContainer = document.querySelector('#region')
+
 
 let ville = dataVille.results[0].name
 let region = dataVille.results[0].admin1
@@ -19,6 +21,7 @@ let todayTemperature = dataWeather.hourly.temperature_2m
 let apparentTemperature = dataWeather.current.apparent_temperature
 let windSpeed = dataWeather.current.wind_speed_10m
 let windDirectionD = dataWeather.current.wind_direction_10m
+let weatherCode = dataWeather.hourly.weather_code
 
 let chanceOfRain = dataWeather.current.precipitation
 console.log(dataWeather)
@@ -51,13 +54,25 @@ const Degre4 = document.querySelector('#Degre4').textContent = `${todayTemperatu
 const Degre5 = document.querySelector('#Degre5').textContent = `${todayTemperature[20]}°`
 const Degre6 = document.querySelector('#Degre6').textContent = `${todayTemperature[24]}°`
 
+const codeh1 = weatherCode[0]
+const codeh2 = weatherCode[4]
+const codeh3 = weatherCode[12]
+const codeh4 = weatherCode[16]
+const codeh5 = weatherCode[20]
+const codeh6 = weatherCode[24]
+
+console.log(codeh5)
+const icon1 = document.querySelector('#icon1').innerHTML = `${getIconWeather(codeh1)}`
+const icon2 = document.querySelector('#icon2').innerHTML = `${getIconWeather(codeh2)}`
+const icon3 = document.querySelector('#icon3').innerHTML = `${getIconWeather(codeh3)}`
+const icon4 = document.querySelector('#icon4').innerHTML = `${getIconWeather(codeh4)}`
+const icon5 = document.querySelector('#icon5').innerHTML = `${getIconWeather(codeh5)}`
+const icon6 = document.querySelector('#icon6').innerHTML = `${getIconWeather(codeh6)}`
+
 const realFeel = document.querySelector('#realFeel').textContent = `${apparentTemperature} °C`
 const wind = document.querySelector('#wind').textContent = `${windSpeed} °`
 const chanceRain = document.querySelector('#chanceRain').textContent = `${chanceOfRain} %`
 const windDirection = document.querySelector('#windDirection').textContent = `${windDirectionD} km/h`
-
-
-
 
 
 
