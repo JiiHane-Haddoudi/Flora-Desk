@@ -105,7 +105,15 @@ async function weather(){
         }
         catch(error){
             console.error(error)
+            if(error.message === 'ville introuvable'){
             loading.textContent = 'Ville introuvable'
+            }
+            else if (error.message === 'Erreur du reseau'){
+                loading.textContent = 'probleme du reseau, verifiez votre connexion'
+            }
+            else{
+                loading.textContent = 'Impossible de recuperer les donnees. Merci de ressayer'
+            }
         }
 
         btnSVille.disabled = false
