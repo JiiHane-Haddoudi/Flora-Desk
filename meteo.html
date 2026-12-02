@@ -47,48 +47,48 @@
                         <h3 class="text-[#071D16] text-xs font-semibold mb-5"> TODAY'S FORECAST </h3>
                         <div class="grid grid-cols-3 sm:grid-cols-6 divide-x divide-[#071D16]">
                             <div class="flex flex-col items-center gap-3 px-2">
-                                <span class="text-[#D6F7E8] text-xs">6:00 AM</span>
+                                <span class="text-[#D6F7E8] text-xs">00:00 </span>
                                 <span class="text-2xl">
                                     <svg></svg>
                                 </span>
-                                <span class="text-[#D6F7E8] font-bold">25°</span>
+                                <span id="Degre1" class="text-[#D6F7E8] font-bold">25°</span>
                             </div>
                             <div class="flex flex-col items-center gap-3 px-2">
-                                <span class="text-[#D6F7E8] text-xs">9:00 AM</span>
+                                <span class="text-[#D6F7E8] text-xs">04:00 </span>
                                 <span class="text-2xl">
                                     <svg></svg>
                                 </span>
-                                <span class="text-[#D6F7E8] font-bold">28°</span>
+                                <span id="Degre2" class="text-[#D6F7E8] font-bold">28°</span>
                             </div>
                             <div class="flex flex-col items-center gap-3 px-2">
-                                <span class="text-[#D6F7E8] text-xs">12:00 PM</span>
+                                <span class="text-[#D6F7E8] text-xs">12:00 </span>
                                 <span class="text-2xl">
                                     <svg></svg>
                                 </span>
-                                <span class="text-[#D6F7E8] font-bold">33°</span>
+                                <span id="Degre3" class="text-[#D6F7E8] font-bold">33°</span>
                             </div>
                             <div class="flex flex-col items-center gap-3 px-2">
-                                <span class="text-[#D6F7E8] text-xs">3:00 PM</span>
+                                <span class="text-[#D6F7E8] text-xs">16:00 </span>
                                 <span class="text-2xl">
                                     <svg></svg>
                                 </span>
-                                <span class="text-[#D6F7E8] font-bold">34°</span>
-                            </div>
-
-                            <div class="flex flex-col items-center gap-3 px-2">
-                                <span class="text-[#D6F7E8] text-xs">6:00 PM</span>
-                                <span class="text-2xl">
-                                    <svg></svg>
-                                </span>
-                                <span class="text-[#D6F7E8] font-bold">32°</span>
+                                <span id="Degre4"class="text-[#D6F7E8] font-bold">34°</span>
                             </div>
 
                             <div class="flex flex-col items-center gap-3 px-2">
-                                <span class="text-[#D6F7E8] text-xs">9:00 PM</span>
+                                <span class="text-[#D6F7E8] text-xs">20:00 </span>
+                                <span class="text-2xl">
+                                    <svg></svg>
+                                </span>
+                                <span id="Degre5" class="text-[#D6F7E8] font-bold">32°</span>
+                            </div>
+
+                            <div class="flex flex-col items-center gap-3 px-2">
+                                <span class="text-[#D6F7E8] text-xs">23:59 </span>
                                 <span class="text-[#D6F7E8] text-xs">
                                     <svg></svg>
                                 </span>
-                                <span class="text-[#D6F7E8] font-bold">30°</span>
+                                <span id="Degre6" class="text-[#D6F7E8] font-bold">30°</span>
                             </div>
 
                         </div>
@@ -108,15 +108,15 @@
                                 <span class=" text-xl"></span>
                                 <div>
                                     <p class="text-[#071D16] text-sm">Real Feel</p>
-                                    <p class="text-[#D6F7E8] text-2xl font-bold">30°</p>
+                                    <p id="realFeel" class="text-[#D6F7E8] text-2xl font-bold">30°</p>
                                 </div>
                             </div>
 
                             <div class="flex gap-3">
                                 <span class=" text-xl"></span>
                                 <div>
-                                    <p class="text-[#071D16] text-sm">Wind</p>
-                                    <p class="text-[#D6F7E8] text-2xl font-bold">0.2 km/h</p>
+                                    <p class="text-[#071D16] text-sm">Wind speed</p>
+                                    <p id="wind" class="text-[#D6F7E8] text-2xl font-bold">0.2 km/h</p>
                                 </div>
                             </div>
 
@@ -124,15 +124,15 @@
                                 <span class="text-xl"></span>
                                 <div>
                                     <p class="text-[#071D16]0 text-sm">Chance of rain</p>
-                                    <p class="text-[#D6F7E8] text-2xl font-bold">0%</p>
+                                    <p id="chanceRain" class="text-[#D6F7E8] text-2xl font-bold">0%</p>
                                 </div>
                             </div>
 
                             <div class="flex gap-3">
                                 <span class=" text-xl"></span>
                                 <div>
-                                    <p class="text-[#071D16] text-sm">UV Index</p>
-                                    <p class="text-[#D6F7E8] text-2xl font-bold">3</p>
+                                    <p class="text-[#071D16] text-sm">Wind direction</p>
+                                    <p id="windDirection" class="text-[#D6F7E8] text-2xl font-bold">3</p>
                                 </div>
                             </div>
 
@@ -140,61 +140,61 @@
                     </div>
 
                 </section>
-                <aside class="bg-[#2eb872] rounded-2xl p-5">
+                <aside  class="bg-[#2eb872] rounded-2xl p-5">
 
                     <h3 class="text-[#071D16] text-xs font-semibold mb-4">
                         7-DAY FORECAST
                     </h3>
 
-                    <div class="flex flex-col">
+                    <div id="days" class="flex flex-col">
 
                         <div class="flex items-center justify-between py-5 border-b border-gray-700">
-                            <span class="text-[#071D16] text-xs">Today</span>
-                            <span class="text-2xl"></span>
-                            <span class="text-[#071D16] text-xs font-semibold">Sunny</span>
-                            <span class="text-[#D6F7E8] text-xs">36/22</span>
+                            <span class="text-[#071D16] text-xs">Today</span>                    
+                            <span id="max1" class="text-[#071D16] text-xs font-semibold">Max</span>
+                            <span id="min1" class="text-[#071D16] text-xs font-semibold">Min</span>
+                            <span id="icon1" class="text-2xl"></span>
                         </div>
 
                         <div class="flex items-center justify-between py-5 border-b border-gray-700">
                             <span class="text-[#071D16] text-xs">Tue</span>
-                            <span class="text-2xl"></span>
-                            <span class="text-[#071D16] text-xs font-semibold">Sunny</span>
-                            <span class="text-[#D6F7E8] text-xs">37/21</span>
+                            <span id="max2" class="text-[#071D16] text-xs font-semibold">Max</span>
+                            <span id="min2" class="text-[#071D16] text-xs font-semibold">Min</span>
+                            <span id="icon2" class="text-2xl"></span>
                         </div>
 
                         <div class="flex items-center justify-between py-5 border-b border-gray-700">
                             <span class="text-[#071D16] text-xs">Wed</span>
-                            <span class="text-2xl"></span>
-                            <span class="text-[#071D16] text-xs font-semibold">Sunny</span>
-                            <span class="text-[#D6F7E8] text-xs">37/21</span>
+                            <span id="max3" class="text-[#071D16] text-xs font-semibold">Max</span>
+                            <span id="min3" class="text-[#071D16] text-xs font-semibold">Min</span>
+                            <span id="icon3" class="text-2xl"></span>
                         </div>
 
                         <div class="flex items-center justify-between py-5 border-b border-gray-700">
                             <span class="text-[#071D16] text-xs">Thu</span>
-                            <span class="text-2xl"></span>
-                            <span class="text-[#071D16] text-xs font-semibold">Cloudy</span>
-                            <span class="text-[#D6F7E8] text-xs">37/21</span>
+                            <span id="max4" class="text-[#071D16] text-xs font-semibold">Max</span>
+                            <span id="min4" class="text-[#071D16] text-xs font-semibold">Min</span>
+                            <span id="icon4" class="text-2xl"></span>
                         </div>
 
                         <div class="flex items-center justify-between py-5 border-b border-gray-700">
                             <span class="text-[#071D16] text-xs">Fri</span>
-                            <span class="text-2xl"></span>
-                            <span class="text-[#071D16] text-xs font-semibold">Cloudy</span>
-                            <span class="text-[#D6F7E8] text-xs">37/21</span>
+                            <span id="max5" class="text-[#071D16] text-xs font-semibold">Max</span>
+                            <span id="min5" class="text-[#071D16] text-xs font-semibold">Min</span>
+                            <span id="icon5" class="text-2xl"></span>
                         </div>
 
                         <div class="flex items-center justify-between py-5 border-b border-gray-700">
                             <span class="text-[#071D16] text-xs">Sat</span>
-                            <span class="text-2xl"></span>
-                            <span class="text-[#071D16] text-xs font-semibold">Rainy</span>
-                            <span class="text-[#D6F7E8] text-xs">37/21</span>
+                            <span id="max6" class="text-[#071D16] text-xs font-semibold">Max</span>
+                            <span id="min6" class="text-[#071D16] text-xs font-semibold">Min</span>
+                            <span id="icon6" class="text-2xl"></span>
                         </div>
 
                         <div class="flex items-center justify-between py-5">
                             <span class="text-[#071D16] text-xs">Sun</span>
-                            <span class="text-2xl"></span>
-                            <span class="text-[#071D16] text-xs font-semibold">Storm</span>
-                            <span class="text-[#D6F7E8] text-xs">37/21</span>
+                            <span id="max7" class="text-[#071D16] text-xs font-semibold">Max</span>
+                            <span id="min7" class="text-[#071D16] text-xs font-semibold">Min</span>
+                            <span id="icon7" class="text-2xl"></span>
                         </div>
 
                     </div>
