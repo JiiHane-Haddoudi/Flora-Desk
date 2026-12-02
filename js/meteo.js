@@ -1,9 +1,11 @@
 import { MeteoData } from "./meteoAPI.js";
 import { getIconWeather } from "./icons.js";
-let villeDefaut = 'london'
-const {dataWeather, dataVille} = await MeteoData(villeDefaut)
 
 const btnSVille = document.querySelector('#btn-search-ville')
+
+async function afficherMeteo(city){
+const {dataWeather, dataVille} = await MeteoData(city)
+
 
 const villeContainer = document.querySelector('#ville')
 const degreCel = document.querySelector('#degreCel')
@@ -91,9 +93,14 @@ const wind = document.querySelector('#wind').textContent = `${windSpeed} °`
 const chanceRain = document.querySelector('#chanceRain').textContent = `${chanceOfRain} %`
 const windDirection = document.querySelector('#windDirection').textContent = `${windDirectionD} km/h`
 
+
+}
+afficherMeteo('safi')
+
 btnSVille.addEventListener('click', function(e){
     const searchVille = document.querySelector('#inputVille').value
-    console.log(searchVille)
-    
+     afficherMeteo(searchVille)
+
+
 
 })
