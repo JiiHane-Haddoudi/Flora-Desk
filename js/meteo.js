@@ -1,27 +1,32 @@
 import { MeteoData } from "./meteoAPI.js";
-let villeDefaut = 'Safi'
-const data = await MeteoData(villeDefaut)
+let villeDefaut = 'safi'
+const {dataWeather, dataVille} = await MeteoData(villeDefaut)
+
 
 const searchVille = document.querySelector('#inputVille').value
-const ville = document.querySelector('#ville')
+const villeContainer = document.querySelector('#ville')
 const degreCel = document.querySelector('#degreCel')
 const daysContainer = document.querySelector('#days')
+const regionContainer = document.querySelector('#region')
 
-let Degree = data.current.temperature_2m
-let daysMax = data.daily.apparent_temperature_max
-let daysMin = data.daily.apparent_temperature_min
-let todayTemperature = data.hourly.temperature_2m
+let ville = dataVille.results[0].name
+let region = dataVille.results[0].admin1
+let Degree = dataWeather.current.temperature_2m
+let daysMax = dataWeather.daily.apparent_temperature_max
+let daysMin = dataWeather.daily.apparent_temperature_min
+let todayTemperature = dataWeather.hourly.temperature_2m
 
-let apparentTemperature = data.current.apparent_temperature
-let windSpeed = data.current.wind_speed_10m
-let windDirectionD = data.current.wind_direction_10m
+let apparentTemperature = dataWeather.current.apparent_temperature
+let windSpeed = dataWeather.current.wind_speed_10m
+let windDirectionD = dataWeather.current.wind_direction_10m
 
-let chanceOfRain = data.current.precipitation
-console.log(data)
+let chanceOfRain = dataWeather.current.precipitation
+console.log(dataWeather)
+console.log(region)
+degreCel.textContent = `${Degree} °C`
 
-degreCel.textContent = `${Degree} "°C"`
-
-ville.textContent = villeDefaut
+villeContainer.textContent = `${ville} `
+regionContainer.textContent = `${region}`
 
 const max1 = document.querySelector('#max1').textContent = `${daysMax[0]}°`
 const max2 = document.querySelector('#max2').textContent = `${daysMax[1]}°`
