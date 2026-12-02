@@ -3,8 +3,8 @@ import { getIconWeather } from "./icons.js";
 let villeDefaut = 'london'
 const {dataWeather, dataVille} = await MeteoData(villeDefaut)
 
+const btnSVille = document.querySelector('#btn-search-ville')
 
-const searchVille = document.querySelector('#inputVille').value
 const villeContainer = document.querySelector('#ville')
 const degreCel = document.querySelector('#degreCel')
 const daysContainer = document.querySelector('#days')
@@ -22,6 +22,7 @@ let apparentTemperature = dataWeather.current.apparent_temperature
 let windSpeed = dataWeather.current.wind_speed_10m
 let windDirectionD = dataWeather.current.wind_direction_10m
 let weatherCode = dataWeather.hourly.weather_code
+let weatherCodeD = dataWeather.daily.weather_code
 
 let chanceOfRain = dataWeather.current.precipitation
 console.log(dataWeather)
@@ -61,6 +62,14 @@ const codeh4 = weatherCode[16]
 const codeh5 = weatherCode[20]
 const codeh6 = weatherCode[24]
 
+const codeD1 = weatherCodeD[0]
+const codeD2 = weatherCodeD[1]
+const codeD3 = weatherCodeD[2]
+const codeD4 = weatherCodeD[3]
+const codeD5 = weatherCodeD[4]
+const codeD6 = weatherCodeD[5]
+const codeD7 = weatherCodeD[6]
+
 console.log(codeh5)
 const icon1 = document.querySelector('#icon1').innerHTML = `${getIconWeather(codeh1)}`
 const icon2 = document.querySelector('#icon2').innerHTML = `${getIconWeather(codeh2)}`
@@ -69,11 +78,22 @@ const icon4 = document.querySelector('#icon4').innerHTML = `${getIconWeather(cod
 const icon5 = document.querySelector('#icon5').innerHTML = `${getIconWeather(codeh5)}`
 const icon6 = document.querySelector('#icon6').innerHTML = `${getIconWeather(codeh6)}`
 
+const iconD1 = document.querySelector('#iconD1').innerHTML = `${getIconWeather(codeD1)}`
+const iconD2 = document.querySelector('#iconD2').innerHTML = `${getIconWeather(codeD2)}`
+const iconD3 = document.querySelector('#iconD3').innerHTML = `${getIconWeather(codeD3)}`
+const iconD4 = document.querySelector('#iconD4').innerHTML = `${getIconWeather(codeD4)}`
+const iconD5 = document.querySelector('#iconD5').innerHTML = `${getIconWeather(codeD5)}`
+const iconD6 = document.querySelector('#iconD6').innerHTML = `${getIconWeather(codeD6)}`
+const iconD7 = document.querySelector('#iconD7').innerHTML = `${getIconWeather(codeD7)}`
+
 const realFeel = document.querySelector('#realFeel').textContent = `${apparentTemperature} °C`
 const wind = document.querySelector('#wind').textContent = `${windSpeed} °`
 const chanceRain = document.querySelector('#chanceRain').textContent = `${chanceOfRain} %`
 const windDirection = document.querySelector('#windDirection').textContent = `${windDirectionD} km/h`
 
+btnSVille.addEventListener('click', function(e){
+    const searchVille = document.querySelector('#inputVille').value
+    console.log(searchVille)
+    
 
-
-
+})
