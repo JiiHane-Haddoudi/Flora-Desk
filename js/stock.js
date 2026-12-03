@@ -58,7 +58,7 @@ function afficherProduits(plants) {
     }
     plants.forEach(element => {
         carts.innerHTML += `
-        <div  class=" cart relative border rounded-xl w-[260px] h-[365px] rounded-[35px] overflow-hidden shadow-xl" >
+        <div data-id="${element.id}"  class="cart relative border rounded-xl w-[260px] h-[365px] rounded-[35px] overflow-hidden shadow-xl" >
             <img src="${element.image}" class="w-full h-full object-cover">
             <div class="absolute inset-0 bg-gradient-to-t from-[#D6F7E8] via-[#D6F7E8]/30 to-transparent"></div>
             <span class="absolute top-4 right-4 bg-[#D6F7E8]/30 backdrop-blur-md text-[#071D16] text-[15px] p-[5px]  rounded-full">${element.category}</span>
@@ -73,10 +73,13 @@ function afficherProduits(plants) {
         </div>
         `
     });
+    
 }
 
 addBtn.addEventListener('click', (e)=>{
+    
     const modalContainer = document.querySelector('#modalContainer')
+    modalContainer.classList.remove('hidden')
     modalContainer.innerHTML = `
         <div id="modal" class="modal-div fixed inset-0 z-[999] bg-black/50 flex justify-center items-center">
 
@@ -141,4 +144,69 @@ addBtn.addEventListener('click', (e)=>{
     closeBtn.addEventListener('click', ()=>{
         modalContainer.classList.add('hidden')
     })
+
+const plantForm = document.querySelector('#plantForm')
+plantForm.addEventListener('submit', (e)=>{
+    e.preventDefault()
+    const name = document.querySelector('#name').value.trim()
+    const scientificName = document.querySelector('#scientificName').value.trim()
+    const category= document.querySelector('#category').value.trim()
+    const exposition = document.querySelector('#exposition').value.trim()
+    const watering = document.querySelector('#watering').value.trim()
+    const quantity = document.querySelector('#quantity').value.trim()
+    const price = document.querySelector("#price").value.trim()
+    const image = document.querySelector('#image').value.trim()
+
+    const regexName = /^[a-zA-ZÀ-ÿ\s'-]{2,50}$/
+    const regexSCName = /^[a-zA-ZÀ-ÿ\s'-]{2,50}$/
+    const regexExpo = /^[a-zA-ZÀ-ÿ\s'-]{2,50}$/
+    const regexWatering = /^[a-zA-ZÀ-ÿ\s'-]{2,50}$/
+    const regexQuantity = /^\d+$/
+    const regexPrice = /^\d+(\.\d{1,2})?$/
+    const regexImage = /^https?:\/\/.+/i
+
+    if(!regexName.test(name)){
+        alert('Nom invalide : 2 a 50 caracteres')
+        return
+    }
+    if(!regexSCName.test(scientificName)){
+        alert('Nom scientifique invalide ')
+        return
+    }
+    if (!regexWatering.test(watering)) {
+        alert("Arrosage invalide")
+        return
+    }
+    if (!regexExpo.test(exposition)) {
+    alert("Exposition invalide")
+    return
+    }
+    if (!regexQuantity.test(quantity)) {
+    alert("La quantité doit être un nombre entier positif")
+    return
+    }
+    if (!regexPrice.test(price)) {
+    alert("Le prix doit être un nombre positif avec maximum 2 décimales")
+    return
+    }
+    if (!regexImage.test(image)) {
+    alert("URL de l'image invalide")
+    return
+    }
+
+    const newPlant = {
+        id: `plt-${Date.now()}`,
+        name : name,
+        scientificName : scientificName,
+        category : category,
+        exposition : exposition, 
+        watering : watering,
+        quantity : quantity,
+        price : price, 
+        image : image
+    }
+    plants.push(newPlant)
+    afficherProduits(plants) 
+
+})
 })
