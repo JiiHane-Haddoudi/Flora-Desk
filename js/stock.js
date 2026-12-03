@@ -1,9 +1,8 @@
 const carts = document.querySelector('.AllPlants')
 const btnSearch = document.querySelector('#btn-search')
 const inputSearch = document.querySelector('#recherche-input')
-const PlantsFiltrer = document.querySelector('.PlantsFiltrer')
 const filtre = document.querySelector('#filtre')
-
+const addBtn = document.querySelector('#addBtn')
 let plants = []
 async function loadJson() {
     try{
@@ -18,7 +17,7 @@ async function loadJson() {
     localStorage.setItem("dataLocal", JSON.stringify(plants))
 
     }
-    catch{
+    catch(error){
         console.error(error)
     }
 }
@@ -28,7 +27,7 @@ const dataLocal = JSON.parse(localStorage.getItem("dataLocal"))
 
 function search() {
     let valueSearch = inputSearch.value.toLowerCase().trim()
-    let dataSearch = dataLocal.filter(element => element.name.toLowerCase().trim() === valueSearch || element.scientificName.toLowerCase().trim() === valueSearch)
+    let dataSearch = plants.filter(element => element.name.toLowerCase().trim().includes(valueSearch)  || element.scientificName.toLowerCase().trim().includes(valueSearch) )
     afficherProduits(dataSearch)
 }
 btnSearch.addEventListener('click', search)
@@ -39,13 +38,13 @@ document.addEventListener('keydown', (e) => {
 })
 
 
-filtre.addEventListener('click', () => {
+filtre.addEventListener('change', () => {
     let valueFiltre = filtre.value.toLowerCase().trim()
     if (valueFiltre === '') {
         afficherProduits(plants)
         return
     }
-    let dataFilterCat = dataLocal.filter(element => valueFiltre === element.category.toLowerCase().trim())
+    let dataFilterCat = plants.filter(element => valueFiltre === element.category.toLowerCase().trim())
     afficherProduits(dataFilterCat)
 
 })
@@ -76,4 +75,70 @@ function afficherProduits(plants) {
     });
 }
 
-afficherProduits(plants)
+addBtn.addEventListener('click', (e)=>{
+    const modalContainer = document.querySelector('#modalContainer')
+    modalContainer.innerHTML = `
+        <div id="modal" class="modal-div fixed inset-0 z-[999] bg-black/50 flex justify-center items-center">
+
+            <div class=' bg-[#D6F7E8] w-[700px]  max-h-[90vh] overflow-y-auto p-6 rounded-2xl shadow-2xl'>
+            
+
+                <button id="closeMdl" class="btn-closeMdl text-xl">x</button>
+
+                <h2 class="font-bold text-xl mb-5">
+                    Ajouter une plante
+                </h2>
+
+                <form id="plantForm" class="flex flex-col gap-3">
+                <div class='flex gap-12'>
+                    <input id="name" type="text"
+                        placeholder="Nom de la plante"
+                        class="border rounded-xl p-3 w-[300px]" required>
+
+                    <input id="scientificName" type="text"
+                        placeholder="Nom scientifique"
+                        class="border rounded-xl p-3 w-[300px]" required>
+                </div>
+                    <select id="category" class="border bg-white rounded-xl p-3" required>
+                        <option value="">Choisir catégorie</option>
+                        <option value="Aromatique">Aromatique</option>
+                        <option value="Plante d'intérieur">Plante d'intérieur</option>
+                        <option value="Arbre fruitier">Arbre fruitier</option>
+                        <option value="Succulente">Succulente</option>
+                        <option value="Plante ornementale">Plante ornementale</option>
+                    </select>
+
+                    <input id="exposition" type="text"
+                        placeholder="Exposition"
+                        class="border rounded-xl p-3" required>
+
+                    <input id="watering" type="text"
+                        placeholder="Arrosage"
+                        class="border rounded-xl p-3" required>
+                <div class='flex gap-12'>
+                    <input id="quantity" type="number"
+                        placeholder="Quantité"
+                        class="border rounded-xl p-3 w-[300px]" required>
+
+                    <input id="price" type="number"
+                        placeholder="Prix unitaire"
+                        class="border rounded-xl p-3 w-[300px]" required>
+                </div>
+                    <input id="image" type="url"
+                        placeholder="URL Image (optionnelle)"
+                        class="border rounded-xl p-3">
+
+                    <button type="submit" id="btnAddPlant"
+                        class="bg-[#187C81] text-white rounded-xl p-3">
+                        Ajouter
+                    </button>
+
+                </form>
+            </div>
+        </div>
+    `
+    const closeBtn = document.querySelector('#closeMdl')
+    closeBtn.addEventListener('click', ()=>{
+        modalContainer.classList.add('hidden')
+    })
+})
