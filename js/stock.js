@@ -210,3 +210,85 @@ plantForm.addEventListener('submit', (e)=>{
 
 })
 })
+
+carts.addEventListener('click', (e)=>{
+    const cart = e.target.closest('.cart')
+    if (!e.target.closest('.cart')){
+        return
+    }
+    const id = cart.dataset.id 
+    const plant = plants.find(element => element.id === id) 
+    console.log(id)
+    if(e.target.closest('.cart')){
+        
+    
+    const modalContainer = document.querySelector('#modalContainer')
+    modalContainer.classList.remove('hidden')
+    modalContainer.innerHTML = `
+        <div id="modal" class="modal-div fixed inset-0 z-[999] bg-black/50 flex justify-center items-center">
+
+            <div class=' bg-[#D6F7E8] w-[700px]  max-h-[90vh] overflow-y-auto p-6 rounded-2xl shadow-2xl'>
+            
+
+                <button id="closeMdl" class="btn-closeMdl text-xl">x</button>
+
+                <h2 class="font-bold text-xl mb-5">
+                    Modifier la plante
+                </h2>
+
+                <form id="plantForm" class="flex flex-col gap-3">
+                <div class='flex gap-12'>
+                    <input value='${plant.name}' id="name" type="text"
+                        placeholder="Nom de la plante"
+                        class="border rounded-xl p-3 w-[300px]" required>
+
+                    <input value='${plant.scientificName}' id="scientificName" type="text"
+                        placeholder="Nom scientifique"
+                        class="border rounded-xl p-3 w-[300px]" required>
+                </div>
+                    <select value="" id="category" class="border bg-white rounded-xl p-3" required>
+                        <option ">Choisir catégorie</option>
+                        <option value="Aromatique">Aromatique</option>
+                        <option value="Plante d'intérieur">Plante d'intérieur</option>
+                        <option value="Arbre fruitier">Arbre fruitier</option>
+                        <option value="Succulente">Succulente</option>
+                        <option value="Plante ornementale">Plante ornementale</option>
+                    </select>
+
+                    <input value='${plant.exposition}' id="exposition" type="text"
+                        placeholder="Exposition"
+                        class="border rounded-xl p-3" required>
+
+                    <input value='${plant.watering}' id="watering" type="text"
+                        placeholder="Arrosage"
+                        class="border rounded-xl p-3" required>
+                <div class='flex gap-12'>
+                    <input value='${plant.quantity}' id="quantity" type="number"
+                        placeholder="Quantité"
+                        class="border rounded-xl p-3 w-[300px]" required>
+
+                    <input value='${plant.price}' id="price" type="number"
+                        placeholder="Prix unitaire"
+                        class="border rounded-xl p-3 w-[300px]" required>
+                </div>
+                    <input value='${plant.image}' id="image" type="url"
+                        placeholder="URL Image (optionnelle)"
+                        class="border rounded-xl p-3">
+
+                    <button type="submit" id="btnAddPlant"
+                        class="bg-[#187C81] text-white rounded-xl p-3">
+                        Enregistrer
+                    </button>
+
+                </form>
+            </div>
+        </div>
+    `
+    document.querySelector('#category').value = plant.category
+    const closeBtn = document.querySelector('#closeMdl')
+    closeBtn.addEventListener('click', ()=>{
+        modalContainer.classList.add('hidden')
+    })
+}
+
+})
