@@ -6,6 +6,13 @@ const inputVille = document.querySelector('#inputVille')
 async function afficherMeteo(city){
 const {dataWeather, dataVille} = await MeteoData(city)
 
+const temperature = dataWeather.current.temperature_2m
+const precipitation = dataWeather.current.precipitation
+const windConseil = dataWeather.current.wind_speed_10m
+const conseil = getWeatherAdvice(temperature, precipitation, windConseil)
+
+
+conseilsJour(conseil)
 const villeContainer = document.querySelector('#ville')
 const degreCel = document.querySelector('#degreCel')
 const daysContainer = document.querySelector('#days')
@@ -90,6 +97,7 @@ const chanceRain = document.querySelector('#chanceRain').textContent = `${chance
 const windDirection = document.querySelector('#windDirection').textContent = `${windDirectionD}° `
 
 console.log(dataWeather)
+
 }
 afficherMeteo('safi')
 
@@ -120,6 +128,7 @@ async function weather(){
 
     }
     inputVille.value = ''
+
 }
 
 btnSVille.addEventListener('click', weather)
@@ -130,3 +139,63 @@ inputVille.addEventListener('keydown',(e)=>{
     }
 })
 
+function getWeatherAdvice(temperature, precipitation, wind) {
+
+    if (precipitation > 0) {
+        return "Risque de pluie : réduisez l'arrosage extérieur pour éviter l'excès d'eau.";
+    }
+
+    else if (temperature >= 35) {
+        return "Forte chaleur : surveillez l'hydratation de vos plantes et arrosez-les tôt le matin.";
+    }
+
+    else if (temperature <= 5) {
+        return "Température très basse : protégez vos plantes sensibles contre le froid.";
+    }
+
+    else if (wind >= 30) {
+        return "Vent fort : protégez les plantes fragiles et évitez de les laisser exposées.";
+    }
+
+    else if (temperature >= 28) {
+        return "Température élevée : vérifiez régulièrement l'humidité du sol.";
+    }
+
+    else {
+        return "Conditions favorables : continuez votre entretien habituel et surveillez vos plantes.";
+    }
+}
+
+
+
+function conseilsJour(conseil){
+    const conseilsContainer= document.querySelector('#conseils')
+
+
+    conseilsContainer.innerHTML = `
+
+<!-- CONSEILS DU JOUR -->
+<div class="bg-[#32B477] w-[400px]  rounded-2xl p-4 m-4 shadow-sm">
+    <div class="flex items-center gap-3 divide-x divide-[#071D16]">
+        <div>
+            <h2 class=" font-extrabold  text-[#D6F7E8] mb-1">
+                CONSEIL DU JOUR
+            </h2>
+            <span class=''><svg class ='w-[70px] h-[70px] m-4' xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plant-pot preview-icon"><path d="M14 8.536V6a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V4a4 4 0 0 1-4 4 4 4 0 0 0-4 4 5 5 0 0 1-8-4 5 5 0 0 1 8 4c0 2 1 3 1 5"/><path d="m18 17-1.085 3.58A2 2 0 0 1 15 22H9.002a2 2 0 0 1-1.913-1.418L6 17"/><path d="M5 17h14"/></svg></span>
+        </div>
+        <div class="flex-1">
+            <h3 class="text-[#D6F7E8] font-bold  ">
+                Pour prendre soin de vos plantes
+            </h3>
+
+            <p id="weather-advice" class="text-[#173D30] text-base leading-relaxed">
+                ${conseil}
+            </p>
+        </div>
+    </div>
+
+</div>
+    `
+}
+
+conseilsJour()
