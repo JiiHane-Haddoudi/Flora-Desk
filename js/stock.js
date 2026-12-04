@@ -94,7 +94,7 @@ addBtn.addEventListener('click', (e)=>{
     modalContainer.innerHTML = `
         <div id="modal" class="modal-div fixed inset-0 z-[999] bg-black/50 flex justify-center items-center">
 
-            <div class=' bg-[#D6F7E8] w-[700px]  max-h-[90vh] overflow-y-auto p-6 rounded-2xl shadow-2xl'>
+            <div class=' w-full  bg-[#D6F7E8] max-w-[700px]  max-h-[90vh] overflow-y-auto p-6 rounded-2xl shadow-2xl'>
             
 
                 <button id="closeMdl" class="btn-closeMdl text-xl">x</button>
@@ -175,7 +175,7 @@ plantForm.addEventListener('submit', (e)=>{
     const regexWatering = /^[a-zA-ZÀ-ÿ\s'-]{2,50}$/
     const regexQuantity = /^\d+$/
     const regexPrice = /^\d+(\.\d{1,2})?$/
-    const regexImage = /^https?:\/\/.+/i
+    const regexImage = /^\s*$|^https?:\/\/.+/i
 
     if(!regexName.test(name)){
         alert('Nom invalide : 2 a 50 caracteres')
@@ -219,7 +219,8 @@ plantForm.addEventListener('submit', (e)=>{
     }
     plants.push(newPlant)
     afficherProduits(plants) 
-
+    localStorage.setItem('dataLocal', JSON.stringify(plants))
+    modalContainer.classList.add('hidden')
 })
 })
 // afficher modal pour edit et delete
