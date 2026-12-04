@@ -6,7 +6,7 @@ FloraDesk facilite la gestion quotidienne des plantes d'une pépinière.
 L'application centralise les informations des plantes, aide à suivre les
 quantités disponibles et permet de retrouver rapidement un produit.
 
-🌐 **Application en ligne :** https://floradesksc.vercel.app
+ **Application en ligne :** 
 
 ------------------------------------------------------------------------
 
@@ -167,6 +167,19 @@ projet.
 -   Ajouter des notifications de stock critique.
 -   Générer des rapports et des statistiques.
 -   Enrichir les informations météorologiques.
+
+
+## Captures d'écran
+
+### Dashboard
+![Dashboard](assets/screenShots/Dashboard.png)
+
+### Inventaire
+![Inventaire](assets/screenShots/Inventaire.png)
+
+### Météo
+![Météo](assets/screenShots/Meteo.png
+)
 
 ## 9. Auteur
 
