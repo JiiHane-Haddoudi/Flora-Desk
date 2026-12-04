@@ -78,6 +78,7 @@ function afficherProduits(plants) {
 
 
     })
+//stock critique    
             const stockCritique = document.querySelectorAll('.stockCritique')
         plants.forEach((element, index)=> {
             if(element.quantity <= 5){
@@ -355,3 +356,43 @@ const supprimerBtn = document.querySelector('#supprimerBtn')
 }
 
 })
+//tri
+const tri = document.querySelector('#tri');
+tri.addEventListener('change', () => {
+    let valeurTri = tri.value;
+    let produitsTries = [...plants]; 
+    switch (valeurTri) {
+        case 'name-asc':
+            produitsTries.sort((a, b) =>
+                a.name.localeCompare(b.name) 
+            );
+            break;
+        case 'name-desc':
+            produitsTries.sort((a, b) =>
+                b.name.localeCompare(a.name)
+            );
+            break;
+        case 'price-asc':
+            produitsTries.sort((a, b) =>
+               ( a.price) - ( b.price)
+            );
+            break;
+        case 'price-desc':
+            produitsTries.sort((a, b) =>
+               ( b.price) - (a.price)
+            );
+            break;
+        case 'quantity-asc':
+            produitsTries.sort((a, b) =>
+                (a.quantity) - (b.quantity)
+            );
+            break;
+        case 'quantity-desc':
+            produitsTries.sort((a, b) =>
+                (b.quantity) - (a.quantity)
+            );
+            break;
+    }
+afficherProduits(produitsTries)
+
+});
