@@ -9,28 +9,28 @@
     <title>Inventaire</title>
 </head>
 <body>
-    <aside class="aside fixed bg-[#D6F7E8] w-[200px] h-full flex flex-col gap-[10px] shadow  ">
+    <aside class="aside fixed top-0 left-0 bg-[#D6F7E8] w-[200px] h-full flex flex-col gap-[10px] shadow max-md:w-full max-md:h-auto max-md:flex-row max-md:items-center max-md:justify-between max-md:px-3 max-md:py-2 max-md:z-50">
         <div class="">
-            <img id="logoImg" class="logo-img m-6" src="./assets/Logo.png"  width="150px" height="100px">
+            <img id="logoImg" class="logo-img m-6 max-md:m-0 max-md:w-[80px]" src="./assets/Logo.png"  width="150px" height="100px">
         </div>
         <div>
-            <nav class="nav-menu flex flex-col gap-4 ">
-                <a href="./index.html"  class="hover:rounded-tr-[40px] hover:rounded-br-[40px] text-[#D6F7E8] text-xl p-[10px] ml-[20px] align-center justify-center hover:bg-[#D9E1D9]/50 hover:rounded w-[90%] ">Dashboard</a>
-                <a href="./meteo.html" class="hover:rounded-tr-[40px] hover:rounded-br-[40px] text-[#D6F7E8] text-xl p-[10px] ml-[20px] align-center justify-center hover:bg-[#D9E1D9]/50 hover:rounded w-[90%] ">Meteo</a>
-                <a href="./stock.html" id="active" class="hover:rounded-tr-[40px] hover:rounded-br-[40px] text-[#D6F7E8] text-xl p-[10px] ml-[20px] align-center justify-center hover:bg-[#D9E1D9]/50 hover:rounded w-[90%] ">Inventaire</a>
+            <nav class="nav-menu flex flex-col gap-4 max-md:flex-row max-md:gap-2 max-md:items-center">
+                <a href="./index.html" class="hover:rounded-tr-[40px] hover:rounded-br-[40px] text-[#D6F7E8] text-xl p-[10px] ml-[20px] align-center justify-center hover:bg-[#D9E1D9]/50 hover:rounded w-[90%] max-md:ml-0 max-md:w-auto max-md:text-xs max-md:p-1 ">Dashboard</a>
+                <a href="./meteo.html" class="hover:rounded-tr-[40px] hover:rounded-br-[40px] text-[#D6F7E8] text-xl p-[10px] ml-[20px] align-center justify-center hover:bg-[#D9E1D9]/50 hover:rounded w-[90%] max-md:ml-0 max-md:w-auto max-md:text-xs max-md:p-1 ">Meteo</a>
+                <a href="./stock.html" id="active" class="hover:rounded-tr-[40px] hover:rounded-br-[40px] text-[#D6F7E8] text-xl p-[10px] ml-[20px] align-center justify-center hover:bg-[#D9E1D9]/50 hover:rounded w-[90%] max-md:ml-0 max-md:w-auto max-md:text-xs max-md:p-1 ">Inventaire</a>
             </nav>
         </div>
     </aside>
-    <main class="ml-56 p-[40px]">
+    <main class="ml-56 p-[40px] mt-[10px] max-md:ml-0 max-md:mt-[80px] max-md:p-3">
         <div class="">
-            <div class=" text-4xl p-[10px] flex gap-4">
+            <div class=" text-4xl p-[10px] flex gap-4 items-center max-md:text-2xl max-md:p-1"">
                 <svg width="40px" height="40px" fill="#071D16" version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 612 612" xml:space="preserve" stroke="#071D16" color="rgb(7, 29, 22)"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools --> <g> <g> <path d="M545.325,500.685H66.675c-30.737,0-55.657,24.92-55.657,55.657c0,30.737,24.92,55.657,55.657,55.657h478.65 c30.737,0,55.657-24.92,55.657-55.657C600.982,525.604,576.062,500.685,545.325,500.685z"></path> <path d="M129.753,464.922c30.737,0,55.657-24.92,55.657-55.657v-212.61c0-30.737-24.92-55.657-55.657-55.657 s-55.657,24.92-55.657,55.657v212.61C74.095,440.002,99.016,464.922,129.753,464.922z"></path> <path d="M306.002,464.922c30.737,0,55.657-24.92,55.657-55.657V126.157c0-30.737-24.92-55.657-55.657-55.657 s-55.657,24.92-55.657,55.657v283.108C250.345,440.002,275.263,464.922,306.002,464.922z"></path> <path d="M482.245,464.922c30.737,0,55.655-24.92,55.655-55.657V55.657C537.903,24.92,512.984,0,482.245,0 c-30.737,0-55.657,24.92-55.657,55.657v353.607C426.588,440.002,451.508,464.922,482.245,464.922z"></path> </g> </g> </g></svg>
                 <h2>Inventaire</h2>
             </div>
-            <div class="flex gap-4 justify-between items-center gap-4 w-full">
-                <div class=" m-6 p-[10px] flex gap-4 ">
+            <div class="grid grid-cols-1 md:grid-cols-[1.0fr_0.7fr_0.7fr] gap-3 items-center w-full max-w-full">
+                <div class="m-6 p-[10px] max-md:w-full flex items-center gap-4 max-md:m-0 max-md:p-0 max-md:flex-col max-md:gap-1">
                     <label class="m-1 " >Filtrer par categorie </label>
-                    <select id="filtre" class="rounded-xl bg-[#D6F7E8] " >
+                    <select id="filtre" class="rounded-xl bg-[#D6F7E8] p-2 w-full" >
                         <option value="">All</option>
                         <option value="Aromatique">Aromatique</option>
                         <option value="Plante d'intérieur">Plante d'intérieur</option>
@@ -39,8 +39,8 @@
                         <option value="Plante ornementale">Plante ornementale</option>
                     </select>
                 </div>
-                <div>
-                    <select id="tri">
+                <div class="m-6 p-[10px] flex items-center gap-3 max-md:m-0 max-md:p-0 max-md:w-full ">
+                    <select id="tri" class="rounded-xl bg-[#D6F7E8] p-2 w-ful">
                         <option value="">Trier par...</option>
                         <option value="name-asc">Nom (A-Z)</option>
                         <option value="name-desc">Nom (Z-A)</option>
@@ -50,7 +50,7 @@
                         <option value="quantity-desc">Quantité décroissante</option>
                     </select>
                 </div>
-                <div class=" m-6 p-[10px] flex  items-center gap-3 ">
+                <div class="m-6 p-[10px] flex items-center gap-3 max-md:m-0 max-md:p-0 max-md:w-full ">
                     
                     <input id="recherche-input" class="rounded-xl bg-[#D6F7E8]  p-1" placeholder="Rechercher" >
                     <button id="btn-search">
@@ -69,7 +69,7 @@
             </div>
         </div>
         <div id="carts-plants" class=" ">
-            <div class="AllPlants grid grid-cols-3 gap-5">
+            <div class="AllPlants grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
 
             </div>
             <div class="PlantsFiltrer grid grid-cols-3 gap-5">
