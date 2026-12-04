@@ -175,7 +175,7 @@ function conseilsJour(conseil){
     conseilsContainer.innerHTML = `
 
 <!-- CONSEILS DU JOUR -->
-<div class="bg-[#32B477] w-[400px]  rounded-2xl p-4 m-4 shadow-sm">
+<div class="bg-[#32B477]  rounded-2xl p-5 shadow-sm">
     <div class="flex items-center gap-3 divide-x divide-[#071D16]">
         <div>
             <h2 class=" font-extrabold  text-[#D6F7E8] mb-1">
